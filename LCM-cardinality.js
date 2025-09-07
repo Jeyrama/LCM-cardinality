@@ -7,3 +7,13 @@ In this challenge your job is to find out the LCM cardinality of a number.
 
 
 // Solution
+
+function lcmCardinality(n) {
+  let r = 1;
+  for (let d = 2; d * d <= n; d++) {
+    let k = 0;
+    for (; n % d === 0; n /= d, k++);
+    r *= 2 * k + 1;
+  }
+  return (n > 1 ? 3 * r : r) + 1 >> 1;
+}
