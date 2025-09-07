@@ -19,3 +19,38 @@ function lcmCardinality(n) {
 }
 
 // or
+
+function lcmCardinality(n) {
+  let div = divisors(n);
+  let res = 0;
+  for (let i = div.length-1; i >= 0; i--) {
+    for (let j = 0; j <= i; j++) {
+      if (lcm(div[j], div[i]) == n) {
+        res++;
+      }
+    }
+  }
+  return res;
+}
+
+function divisors(n) {
+  let res = [];
+  for (let i = 1; i <= Math.sqrt(n); i++) {
+    if (n % i == 0) {
+      if (n/i == i) {
+        res.push(i);
+      } else {
+        res.push(i, n/i);
+      }
+    }
+  }
+  return res;
+}
+
+function gcd(a,b) {
+  return b == 0 ? a : gcd(b, a % b)
+}
+
+function lcm(a,b) {
+  return +(a * b / (gcd(a,b))).toFixed(6);
+}
