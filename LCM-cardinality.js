@@ -4,3 +4,6 @@ For example 12 is the LCM of (1, 12), (2, 12), (3,4) etc. For a given positive i
 the number of different integer pairs with LCM is equal to N can be called the LCM cardinality of that number N. 
 In this challenge your job is to find out the LCM cardinality of a number.
 */
+
+
+// Solution
