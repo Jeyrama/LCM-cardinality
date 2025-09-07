@@ -17,3 +17,5 @@ function lcmCardinality(n) {
   }
   return (n > 1 ? 3 * r : r) + 1 >> 1;
 }
+
+// or
